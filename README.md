@@ -1,12 +1,13 @@
 # 👤 Mateo Rossello
 
-Hello! I am a Systems Analyst and a Bachelor’s Degree student in Systems. This repository contains the source code for my personal portfolio, where I showcase my projects and technical skills.
+Hello! I am a Systems Analyst and a final-year Bachelor of Science student in
+Information Systems. This repository contains the source code for my personal portfolio, where I showcase my projects and technical skills.
 
 🔗 **[My Portfolio](https://mateorossello.github.io/)**
 
 ## 🚀 Overview
 
-I built this portfolio from scratch using basic technologies to keep it lightweight, fast, and simple:
+I built this portfolio from scratch using vanilla web technologies to keep it lightweight, fast, and simple:
 
 - **Tech Stack:** HTML, CSS, and JavaScript.
 - **Live Data:** Fetches my latest repositories directly from the GitHub API.
@@ -15,8 +16,8 @@ I built this portfolio from scratch using basic technologies to keep it lightwei
 
 ## 💻 My Core Skills
 
-- **Backend:** Java (Spring Boot), C#, Python, and REST APIs.
-- **Data and Tools:** Relational Databases (SQL), and Git.
+- **Backend:** Java, Spring Boot, and REST APIs.
+- **Databases and Tools:** Relational Databases, SQL, and Git.
 - **Frontend:** HTML, CSS, JavaScript, and React.
 
 ## 🛜 Contact

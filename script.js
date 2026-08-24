@@ -1,9 +1,11 @@
 const toggle = document.getElementById("theme-toggle");
 const icon = document.getElementById("theme-icon");
+
 const ICON_LIGHT =
   "https://img.icons8.com/?size=100&id=15352&format=png&color=000000";
 const ICON_DARK =
   "https://img.icons8.com/?size=100&id=62034&format=png&color=000000";
+
 const savedTheme = localStorage.getItem("theme");
 
 if (savedTheme === "light") {
@@ -26,12 +28,15 @@ const username = "mateorossello";
 const container = document.getElementById("project-list");
 
 fetch(`https://api.github.com/users/${username}/starred`)
-  .then((res) => res.json())
-  .then((repos) => {
-    const filtered = repos
-      .filter((repo) => !repo.fork)
-      .filter((repo) => repo.name.toLowerCase() !== "mateorossello.github.io")
-      .filter((repo) => repo.description)
+  .then((response) => response.json())
+  .then((repositories) => {
+    const filtered = repositories
+      .filter((repository) => !repository.fork)
+      .filter(
+        (repository) =>
+          repository.name.toLowerCase() !== "mateorossello.github.io",
+      )
+      .filter((repository) => repository.description)
       .sort((a, b) => new Date(b.updated_at) - new Date(a.updated_at))
       .slice(0, 6);
 
@@ -42,11 +47,11 @@ fetch(`https://api.github.com/users/${username}/starred`)
       return;
     }
 
-    filtered.forEach((repo) => {
+    filtered.forEach((repository) => {
       const project = document.createElement("div");
       project.classList.add("project");
 
-      const updatedDate = new Date(repo.updated_at).toLocaleDateString(
+      const updatedDate = new Date(repository.updated_at).toLocaleDateString(
         "en-US",
         {
           day: "2-digit",
@@ -56,12 +61,25 @@ fetch(`https://api.github.com/users/${username}/starred`)
       );
 
       const title = document.createElement("h3");
-      title.textContent = repo.name;
+      title.textContent = repository.name;
       project.appendChild(title);
 
       const desc = document.createElement("p");
-      desc.textContent = repo.description;
+      desc.textContent = repository.description;
       project.appendChild(desc);
+
+      if (repository.topics && repository.topics.length > 0) {
+        const topics = document.createElement("div");
+        topics.classList.add("project-topics");
+
+        repository.topics.forEach((topic) => {
+          const tag = document.createElement("span");
+          tag.textContent = topic;
+          topics.appendChild(tag);
+        });
+
+        project.appendChild(topics);
+      }
 
       const dateText = document.createElement("p");
       dateText.textContent = `Updated ${updatedDate}`;
@@ -71,14 +89,14 @@ fetch(`https://api.github.com/users/${username}/starred`)
       linksDiv.classList.add("project-links");
 
       const githubLink = document.createElement("a");
-      githubLink.href = repo.html_url;
+      githubLink.href = repository.html_url;
       githubLink.target = "_blank";
       githubLink.textContent = "GitHub";
       linksDiv.appendChild(githubLink);
 
-      if (repo.has_pages) {
+      if (repository.has_pages) {
         const pageLink = document.createElement("a");
-        pageLink.href = `https://${username}.github.io/${repo.name}/`;
+        pageLink.href = `https://${username}.github.io/${repository.name}/`;
         pageLink.target = "_blank";
         pageLink.textContent = "Page";
         linksDiv.appendChild(pageLink);

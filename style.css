@@ -171,6 +171,23 @@ section p {
   font-size: 0.95rem;
 }
 
+.project-topics {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 10px;
+  margin-bottom: 10px;
+}
+
+.project-topics span {
+  padding: 4px 8px;
+  border-radius: 6px;
+  background-color: var(--color-accent);
+  color: white;
+  font-size: 0.75rem;
+}
+
 .project-links {
   margin-top: 10px;
   display: flex;
@@ -190,6 +207,12 @@ section p {
 
 /* Contact and Footer */
 
+.contact-links {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+}
+
 #contact a img {
   margin-top: 20px;
   width: 40px;
@@ -197,13 +220,10 @@ section p {
   transition:
     transform var(--transition),
     filter var(--transition);
-  filter: drop-shadow(0 0 5px var(--color-accent));
 }
 
 #contact a img:hover {
   transform: scale(1.2);
-  filter: drop-shadow(0 0 0px var(--color-accent-hover))
-    drop-shadow(0 0 10px var(--color-accent-hover));
 }
 
 footer {
