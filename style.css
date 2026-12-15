@@ -21,6 +21,12 @@
 
 /* Global Styles */
 
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 body {
   font-family: monospace;
   background: var(--color-bg-dark);
@@ -30,6 +36,7 @@ body {
   align-items: center;
   flex-direction: column;
   min-height: 100vh;
+  margin: 0;
   padding: 40px 20px;
   text-align: center;
   animation: pageOpen 0.8s ease-out;
@@ -75,6 +82,7 @@ body {
 }
 
 header h1 {
+  box-sizing: content-box;
   font-size: 2.8rem;
   margin-bottom: 10px;
   color: var(--color-text-dark);
@@ -207,6 +215,25 @@ section p {
 
 /* Contact and Footer */
 
+.contact-email {
+  color: var(--color-text-secondary-dark);
+  text-decoration: none;
+  word-break: break-word;
+  transition: color var(--transition);
+}
+
+.contact-email:hover {
+  color: var(--color-accent-hover);
+}
+
+body.light-mode .contact-email {
+  color: var(--color-text-secondary-light);
+}
+
+body.light-mode .contact-email:hover {
+  color: var(--color-accent);
+}
+
 .contact-links {
   display: flex;
   justify-content: center;
@@ -311,10 +338,18 @@ body.light-mode footer a {
 /* Media Queries */
 
 @media (max-width: 768px) {
+  body {
+    padding: 24px 12px;
+  }
+
+  .container {
+    padding: 32px 18px;
+  }
+
   .project-list {
     flex-direction: column;
     gap: 20px;
-    padding: 0 10px;
+    padding: 0;
   }
 
   .project {
@@ -324,11 +359,16 @@ body.light-mode footer a {
   }
 
   header h1 {
-    font-size: 2.2rem;
+    font-size: clamp(1.3rem, 5.5vw, 2.2rem);
+    border-right-width: 10px;
+  }
+
+  header p {
+    font-size: 1rem;
   }
 
   section h2 {
-    font-size: 1.8rem;
+    font-size: 1.6rem;
   }
 
   .project-links {
@@ -340,10 +380,20 @@ body.light-mode footer a {
   }
 
   .project p {
-    font-size: 1rem;
+    font-size: 0.95rem;
   }
 
   .project-links a {
     font-size: 1rem;
+  }
+
+  .theme-toggle {
+    top: 12px;
+    right: 12px;
+  }
+
+  .theme-toggle img {
+    width: 34px;
+    height: 34px;
   }
 }

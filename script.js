@@ -28,9 +28,18 @@ const username = "mateorossello";
 const container = document.getElementById("project-list");
 
 fetch(`https://api.github.com/users/${username}/starred`)
-  .then((response) => response.json())
+  .then((response) => {
+    if (!response.ok) {
+      throw new Error(`GitHub API error: ${response.status}`);
+    }
+    return response.json();
+  })
   .then((repositories) => {
     const filtered = repositories
+      .filter(
+        (repository) =>
+          repository.owner?.login.toLowerCase() === username.toLowerCase(),
+      )
       .filter((repository) => !repository.fork)
       .filter(
         (repository) =>
@@ -91,6 +100,7 @@ fetch(`https://api.github.com/users/${username}/starred`)
       const githubLink = document.createElement("a");
       githubLink.href = repository.html_url;
       githubLink.target = "_blank";
+      githubLink.rel = "noopener noreferrer";
       githubLink.textContent = "GitHub";
       linksDiv.appendChild(githubLink);
 
@@ -98,6 +108,7 @@ fetch(`https://api.github.com/users/${username}/starred`)
         const pageLink = document.createElement("a");
         pageLink.href = `https://${username}.github.io/${repository.name}/`;
         pageLink.target = "_blank";
+        pageLink.rel = "noopener noreferrer";
         pageLink.textContent = "Page";
         linksDiv.appendChild(pageLink);
       }
