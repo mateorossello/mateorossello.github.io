@@ -46,7 +46,11 @@ fetch(`https://api.github.com/users/${username}/starred`)
           repository.name.toLowerCase() !== "mateorossello.github.io",
       )
       .filter((repository) => repository.description)
-      .sort((a, b) => new Date(b.updated_at) - new Date(a.updated_at))
+      .sort(
+        (a, b) =>
+          new Date(b.pushed_at || b.updated_at) -
+          new Date(a.pushed_at || a.updated_at),
+      )
       .slice(0, 6);
 
     if (filtered.length === 0) {
@@ -60,7 +64,9 @@ fetch(`https://api.github.com/users/${username}/starred`)
       const project = document.createElement("div");
       project.classList.add("project");
 
-      const updatedDate = new Date(repository.updated_at).toLocaleDateString(
+      const updatedDate = new Date(
+        repository.pushed_at || repository.updated_at,
+      ).toLocaleDateString(
         "en-US",
         {
           day: "2-digit",
