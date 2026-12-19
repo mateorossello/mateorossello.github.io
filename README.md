@@ -1,29 +1,29 @@
-# 👤 Mateo Rossello
+# 👤 Mateo Emanuel Rossello
 
-Hello! I am a Systems Analyst and a final-year Bachelor of Science student in
-Information Systems. This repository contains the source code for my personal portfolio, where I showcase my projects and technical skills.
+Hello! I'm a Systems Analyst and final-year Bachelor's student in Information Systems at UNNOBA. This repository contains the source code for my personal portfolio, where I showcase my projects and technical skills.
 
 🔗 **[My Portfolio](https://mateorossello.github.io/)**
 
-## 🚀 Overview
+## Overview
 
-I built this portfolio from scratch using vanilla web technologies to keep it lightweight, fast, and simple:
+I built this portfolio using vanilla web technologies to keep it lightweight, fast, and simple:
 
 - **Tech Stack:** HTML, CSS, and JavaScript.
 - **Live Data:** Fetches my latest repositories directly from the GitHub API.
 - **Security:** Uses safe DOM insertion to render data.
 - **Design:** Responsive layout with dark/light mode support.
 
-## 💻 My Core Skills
+## Core Skills
 
-- **Backend:** Java, Spring Boot, and REST APIs.
-- **Databases and Tools:** Relational Databases, SQL, and Git.
-- **Frontend:** HTML, CSS, JavaScript, and React.
+- **Backend & Architecture:** Java, Spring Boot, REST APIs, Microservices, and OAuth2.
+- **Databases & Messaging:** SQL and RabbitMQ.
+- **Frontend:** React, HTML, CSS, and JavaScript.
+- **Tools & Networking:** Git, Docker, and Network Infrastructure.
 
-## 🛜 Contact
+## Contact
 
-- **Email:** mateoemanuelrossello@gmail.com
-- **LinkedIn:** [Mateo Emanuel Rossello](https://www.linkedin.com/in/mateoemanuelrossello)
+- [Email](mailto:mateoemanuelrossello@gmail.com)
+- [LinkedIn](https://www.linkedin.com/in/mateoemanuelrossello)
 
 ---
 
